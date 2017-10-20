@@ -20,6 +20,7 @@ Replace v.x by the lastest version number, check central maven
 ## Table of contents
 
 * [PreAuthorizeAllRemoteStrategy](#preAuthorizeAllRemoteStrategy)
+* [UtcVerifier](#utcVerifier)
 
 
 ## PreAuthorizeAllRemoteStrategy
@@ -41,3 +42,15 @@ as well as org.springframework.security.access.expression.method.MethodSecurityE
 you binding your annotations using a permissions enumeration, to the usage of PreAuthorize.
 
 After the class is built, just run processVerification().
+
+## UtcVerifier
+
+To make sure your host is configured in UTC timezone, create a spring bean in spring config as follows:
+
+```java
+@Bean 
+Boolean checkHostTimezone(){ 
+   UtcVerifier.checkHostTimezone(); 
+   return Boolean.TRUE; 
+}
+```
