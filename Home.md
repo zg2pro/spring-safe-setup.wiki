@@ -21,6 +21,8 @@ Replace v.x by the lastest version number, check central maven
 
 * [PreAuthorizeAllRemoteStrategy](#preAuthorizeAllRemoteStrategy)
 * [UtcVerifier](#utcVerifier)
+* [Utf8Verifier](#utf8Verifier)
+* [FsReady](#fsready)
 
 
 ## PreAuthorizeAllRemoteStrategy
@@ -54,3 +56,19 @@ Boolean checkHostTimezone(){
    return Boolean.TRUE; 
 }
 ```
+
+## Utf8Verifier
+
+To make sure your host is configured in UTF8, create a spring bean in spring config as follows:
+
+```java
+@Bean 
+Boolean checkHostEncoding(){ 
+   Utf8Verifier.checkHostEncoding(); 
+   return Boolean.TRUE; 
+}
+```
+
+## FsReady
+
+Check you have enough disk space if you use your filesystem to swap your application data
